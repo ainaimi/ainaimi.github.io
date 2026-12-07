@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>CIIG_2026.knit</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="" />
+    <meta name="date" content="2026-12-07" />
+    <script src="libs/header-attrs-2.32/header-attrs.js"></script>
+    <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+    <style>
+    .pull-left-narrow { float: left; width: 34%; }
+    .pull-right-wide { float: right; width: 63%; }
+    </style>
+    <style>
+    /* Overview slide cards */
+    .ov-grid { display: flex; gap: 22px; margin-top: 14px; }
+    .ov-card { flex: 1 1 0; background: #262626; border: 1px solid #3a3a3a; border-top: 5px solid #6ca3d9; border-radius: 12px; padding: 18px 22px 18px; position: relative; min-height: 340px; }
+    .ov-num { font-size: 64px; font-weight: 700; color: #6ca3d9; opacity: 0.28; line-height: 1; position: absolute; top: 8px; right: 16px; }
+    .ov-icon { height: 40px; margin-bottom: 12px; }
+    .ov-icon svg { height: 30px; width: auto; }
+    .ov-title { font-size: 27px; font-weight: 700; color: #e8e8e8; line-height: 1.15; margin-bottom: 14px; padding-right: 64px; }
+    .ov-text { font-size: 18.5px; color: #c9c9c9; line-height: 1.4; }
+    .ov-text em { color: #e8e8e8; }
+    .ov-bar { display: flex; align-items: center; gap: 20px; margin-top: 24px; background: #262626; border: 1px solid #3a3a3a; border-left: 7px solid #F5A623; border-radius: 12px; padding: 14px 22px; }
+    .ov-bar .ov-icon { height: auto; margin: 0; flex: 0 0 auto; }
+    .ov-bar .ov-icon svg { height: 34px; }
+    .ov-bar .ov-title { font-size: 24px; margin-bottom: 4px; padding-right: 0; }
+    .ov-bar .ov-text { font-size: 18.5px; }
+    </style>
+    <style>
+    /* Part divider slides: fixed-size box so screen and print lay out identically */
+    .pd-wrap { position: relative; width: 1210px; height: 681px; margin: -10px 0 0 -40px; background: linear-gradient(135deg, #1e1e1e 0%, #1e1e1e 45%, #22303c 100%); overflow: hidden; }
+    .pd-num { position: absolute; right: 44px; top: 150px; font-size: 380px; font-weight: 700; color: #6ca3d9; opacity: 0.13; line-height: 1; letter-spacing: -0.04em; }
+    .pd-body { position: absolute; left: 72px; top: 118px; width: 780px; }
+    .pd-label { font-size: 21px; letter-spacing: 0.28em; text-transform: uppercase; color: #6ca3d9; margin: 16px 0 8px; font-weight: 600; }
+    .pd-title { font-size: 60px; font-weight: 700; color: #e8e8e8; line-height: 1.06; }
+    .pd-rule { width: 96px; height: 5px; background: #F5A623; margin: 24px 0 20px; border-radius: 3px; }
+    .pd-sub { font-size: 22px; color: #c9c9c9; line-height: 1.42; max-width: 700px; }
+    .pd-progress { position: absolute; left: 72px; bottom: 46px; display: flex; gap: 10px; align-items: center; }
+    .pd-progress span { display: inline-block; height: 6px; width: 70px; border-radius: 3px; background: #3a3a3a; }
+    .pd-progress span.on { background: #6ca3d9; }
+    .pd-progress span.c { width: 36px; background: #4a3a22; }
+    .pd-progress span.c.on { background: #F5A623; }
+    .pd-progress span.pd-plabel { width: auto; height: auto; background: none; border-radius: 0; font-size: 14px; color: #8a8a8a; margin-left: 12px; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; }
+    .pd-orange .pd-num { color: #F5A623; }
+    .pd-orange .pd-label { color: #F5A623; }
+    .pd-orange .pd-rule { background: #6ca3d9; }
+    /* Inline text-colour helper: .orange[...] */
+    .orange { color: #F5A623; }
+    .red { color: #ff6b6b; }
+    </style>
+    <style>
+    /* Direct/inverse figure (inline SVG) */
+    .di-fig { width: 100%; height: auto; display: block; margin-top: 4px; }
+    .di-fig text { font-family: inherit; }
+    </style>
+    <style>
+    /* Syllogism cards (two syllogisms slide) */
+    .sy-grid { display: flex; gap: 48px; margin-top: 6px; }
+    .sy-card { flex: 1 1 0; display: flex; flex-direction: column; padding: 14px 0 6px; min-height: 332px; }
+    .sy-label { font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase; color: #6ca3d9; font-weight: 600; }
+    .sy-inv .sy-label { color: #F5A623; }
+    .sy-title { font-size: 27px; font-weight: 700; font-style: italic; color: #e8e8e8; line-height: 1.15; margin: 2px 0 12px; }
+    .sy-row { display: flex; align-items: baseline; gap: 14px; font-size: 22px; color: #e8e8e8; line-height: 1.32; padding: 6px 0; }
+    .sy-tag { flex: 0 0 34px; font-size: 13px; letter-spacing: 0.12em; color: #8a8a8a; font-weight: 600; }
+    .sy-tag.sy-th { font-size: 22px; letter-spacing: 0; color: #6ca3d9; }
+    .sy-inv .sy-tag.sy-th { color: #F5A623; }
+    .sy-line { height: 2px; background: #6ca3d9; opacity: 0.85; border-radius: 1px; margin: 6px 0 6px 48px; }
+    .sy-inv .sy-line { background: #F5A623; }
+    .sy-concl { font-weight: 600; }
+    .sy-verdict { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 14px; font-size: 18.5px; color: #c9c9c9; line-height: 1.3; }
+    .sy-verdict strong { color: #e8e8e8; }
+    .sy-pill { flex: 0 0 auto; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: rgba(108,163,217,0.18); color: #6ca3d9; white-space: nowrap; }
+    .sy-inv .sy-pill { background: rgba(245,166,35,0.18); color: #F5A623; }
+    .sy-bar { margin-top: 20px; background: #262626; border: 1px solid #3a3a3a; border-left: 6px solid #8a8a8a; border-radius: 12px; padding: 13px 22px; font-size: 19px; color: #c9c9c9; line-height: 1.4; }
+    .sy-bar strong { color: #e8e8e8; }
+    </style>
+    <style>
+    /* Quote block (Kay & King quotation): dark panel, orange rule, stacked quotations */
+    .qb { margin: 4px 0 14px; background: #262626; border: 1px solid #3a3a3a; border-left: 7px solid #F5A623; border-radius: 12px; padding: 12px 26px 10px 22px; }
+    .qb-label { font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase; color: #F5A623; font-weight: 600; margin-bottom: 4px; }
+    .qb-item { display: flex; gap: 14px; align-items: flex-start; padding: 6px 0; }
+    .qb-item + .qb-item { border-top: 1px solid #3a3a3a; margin-top: 2px; padding-top: 10px; }
+    .qb-mark { flex: 0 0 30px; font-size: 62px; line-height: 0.72; color: #F5A623; opacity: 0.6; font-family: Georgia, 'Times New Roman', serif; }
+    .qb-body { flex: 1 1 auto; }
+    .qb-text { font-size: 24px; line-height: 1.36; color: #e8e8e8; font-style: italic; }
+    .qb-text strong { font-style: normal; color: #F5A623; }
+    .qb-src { font-size: 15px; color: #8a8a8a; margin-top: 4px; }
+    .qb-src em { color: #a8a8a8; }
+    </style>
+    <style>
+    /* Order stack (Example 2 takeaway): three tiers, each resting on the one below,
+       centred on the slide */
+    .od-wrap { display: flex; justify-content: center; margin-top: 2px; }
+    .od-stack { flex: 0 0 700px; display: flex; flex-direction: column; align-items: center; }
+    .od-tier { position: relative; box-sizing: border-box; background: #262626; border: 1px solid #3a3a3a; border-top: 5px solid #6ca3d9; border-radius: 12px; padding: 10px 24px 13px; }
+    .od-3 { width: 520px; }
+    .od-2 { width: 610px; }
+    .od-1 { width: 700px; border-color: rgba(245,166,35,0.5); border-top-color: #F5A623; background: #2b2619; }
+    .od-label { font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase; color: #6ca3d9; font-weight: 600; }
+    .od-1 .od-label { color: #F5A623; }
+    .od-title { font-size: 27px; font-weight: 700; color: #e8e8e8; line-height: 1.2; margin: 1px 0 4px; }
+    .od-text { font-size: 18.5px; color: #c9c9c9; line-height: 1.35; }
+    .od-num { position: absolute; top: 4px; right: 18px; font-size: 64px; font-weight: 700; color: #6ca3d9; opacity: 0.28; line-height: 1; }
+    .od-1 .od-num { color: #F5A623; opacity: 0.45; }
+    /* "depends on" connector: a downward arrow with its label to the right */
+    .od-link { position: relative; width: 4px; height: 30px; margin: 6px 0 16px; background: #6ca3d9; border-radius: 2px; }
+    .od-link::after { content: ""; position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 11px solid #6ca3d9; }
+    .od-link span { position: absolute; left: 22px; top: 50%; transform: translateY(-38%); white-space: nowrap; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; color: #6ca3d9; font-weight: 700; }
+    .od-link.od-to1 { background: #F5A623; }
+    .od-link.od-to1::after { border-top-color: #F5A623; }
+    .od-link.od-to1 span { color: #F5A623; }
+    </style>
+    <style>
+    /* Second Example 2 takeaway slide: the Order 1 card from the order stack with
+       the question it stands for beside it, and the quotations beneath, one card each */
+    .wg-pair { display: flex; align-items: center; gap: 44px; margin-top: 26px; }
+    .wg-pair .od-tier { flex: 0 0 470px; width: 470px; }
+    .wg-q { font-size: 48px; font-weight: 700; color: #F5A623; line-height: 1.15; white-space: nowrap; }
+    .wg-quote { margin-top: 26px; }
+    .wg-quote + .wg-quote { margin-top: 18px; }
+    </style>
+    <style>
+    /* Foundational-context slide: a definition card over three source cards, each
+       joined to it by a short tick (reuses the od-tier card anatomy) */
+    .fc-def.od-tier { width: auto; margin-top: 4px; padding: 12px 24px 15px; }
+    .fc-def .od-text { font-size: 23px; color: #e8e8e8; line-height: 1.35; }
+    .fc-grid { display: flex; gap: 22px; margin-top: 30px; }
+    .fc-grid .od-tier { flex: 1 1 0; display: flex; flex-direction: column; }
+    .fc-grid .od-tier::before { content: ""; position: absolute; left: 50%; top: -31px; width: 3px; height: 26px; margin-left: -1px; background: #F5A623; border-radius: 2px; opacity: 0.8; }
+    .fc-grid .od-text { font-size: 20px; line-height: 1.36; }
+    .fc-grid .qb-src { margin-top: auto; padding-top: 10px; }
+    </style>
+    <style>
+    /* Example 2 exhibit slide, the published emulation's Table 1 row: specification
+       card, arrow, emulation text as a quote card (reuses od-tier and qb anatomy) */
+    .tt-row { display: flex; align-items: center; margin-top: 70px; }
+    .tt-row .od-tier { padding: 16px 26px 22px; }
+    .tt-row .tt-spec { flex: 0 0 370px; }
+    .tt-row .qb.tt-emul { flex: 1 1 0; margin: 0; padding: 14px 28px 16px 22px; }
+    .tt-emul .qb-label { margin-bottom: 2px; }
+    .tt-emul .qb-text { font-size: 26px; line-height: 1.36; }
+    .tt-emul .qb-text strong { font-style: italic; }
+    .tt-cell { font-size: 26px; line-height: 1.36; color: #e8e8e8; margin-top: 6px; }
+    .tt-arrow { flex: 0 0 46px; position: relative; height: 4px; margin: 0 20px 0 10px; background: #F5A623; border-radius: 2px; }
+    .tt-arrow::after { content: ""; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 11px solid #F5A623; }
+    /* Screenshot of a paper's first page, centred and shown as a dark card: the
+       partial invert maps the white page to the card colour (#262626) and the black
+       text to light grey; the border sits on the wrapper so it is not inverted too */
+    .tt-shot { width: fit-content; margin: 4px auto 0; border: 1px solid #3a3a3a; border-radius: 12px; overflow: hidden; line-height: 0; }
+    .tt-shot img { display: block; height: 530px; width: auto; margin: 0; filter: invert(0.851); }
+    </style>
+    <style>
+    /* Cargo cult causal inference slide: the definition in an orange card over two
+       contrast cards, methods paper (blue) and applied paper (orange); reuses od-tier */
+    .cc-def.od-tier { width: auto; margin-top: 4px; padding: 18px 28px 20px; }
+    .cc-def .od-title { font-size: 31px; line-height: 1.28; margin: 0 0 10px; }
+    .cc-def .od-text { font-size: 24px; color: #c9c9c9; }
+    .cc-grid { display: flex; gap: 22px; margin-top: 26px; }
+    .cc-grid .od-tier { flex: 1 1 0; width: auto; padding: 16px 26px 22px; }
+    .cc-grid .od-text { font-size: 26px; line-height: 1.36; color: #e8e8e8; margin-top: 6px; }
+    .cc-grid .od-text em { color: #F5A623; }
+    </style>
+    <style>
+    /* "Interrogate, don't assume" summary slide: the viewpoint card with the
+       question beside it (as on the second Example 2 takeaway), over three cards
+       for published frameworks that make the same demand; reuses od-tier anatomy */
+    .ia-top { display: flex; align-items: center; gap: 44px; margin-top: 26px; }
+    .ia-top .od-tier { flex: 1 1 0; width: auto; padding: 14px 26px 18px; }
+    .ia-top .od-title { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+    .ia-top .od-text { font-size: 21px; color: #e8e8e8; }
+    .ia-grid { display: flex; gap: 22px; margin-top: 28px; }
+    .ia-grid .od-tier { flex: 1 1 0; display: flex; flex-direction: column; }
+    .ia-grid .od-tier.ia-wide { flex: 1.32 1 0; }
+    .ia-grid .od-text { font-size: 20px; line-height: 1.36; }
+    .ia-grid .od-text b { color: #F5A623; font-weight: 600; }
+    .ia-grid .qb-src { margin-top: auto; padding-top: 10px; }
+    .ia-note { margin-top: 26px; font-size: 25px; line-height: 1.35; color: #e8e8e8; }
+    .ia-note span { color: #c9c9c9; }
+    </style>
+    <script type="text/x-mathjax-config">
+    /* Let MathJax also accept $...$ inline math, so math inside raw HTML blocks
+       (which xaringan's dollar-sign protection never touches) still renders. */
+    MathJax.Hub.Config({
+      tex2jax: { inlineMath: [['$','$'], ['\\(','\\)']], processEscapes: true }
+    });
+    </script>
+    <link rel="stylesheet" href="assets/css/aml-fonts.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/aml-theme-dark.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+
+
+class: title-slide, left, bottom
+
+&lt;span style="font-size: 50px;"&gt; Cargo Cult Causal Inference &lt;/span&gt; &lt;br&gt;
+
+&lt;!-- &lt;span style="font-size: 35px;"&gt; &amp;nbsp;&amp;nbsp; Understanding Derivation and Proof is Part of the Whole &lt;/span&gt; &lt;br&gt; --&gt;
+
+&lt;!-- &lt;span style="font-size: 35px;"&gt; &amp;nbsp;&amp;nbsp; (and the Whole `\(&gt; \sum\)` Parts) &lt;/span&gt; &lt;br&gt; --&gt;
+
+
+&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+&lt;br&gt;&lt;br&gt;
+
+&lt;table style="border: none; border-collapse: collapse; margin-left: 0; margin-top: -50px; float: left;"&gt;
+&lt;tr style="border: none; background: transparent; line-height: 0.8;"&gt;
+&lt;td style="border: none; border-right: 1px solid #6ca3d9; padding: 2px 5px; background: transparent;"&gt;&lt;strong&gt;Ashley I Naimi, PhD&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="border: none; padding: 2px 5px; background: transparent;"&gt;Dept of Epidemiology&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr style="border: none; background: transparent; line-height: 0.8;"&gt;
+&lt;td style="border: none; border-right: 1px solid #6ca3d9; padding: 2px 5px; background: transparent;"&gt;Professor&lt;/td&gt;
+&lt;td style="border: none; padding: 2px 5px; background: transparent;"&gt;Emory University&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div style="line-height: 1.2;"&gt;
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg> &amp;nbsp; &lt;a href="mailto:ashley.naimi@emory.edu"&gt;ashley.naimi@emory.edu&lt;/a&gt; &lt;br&gt;
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"/></svg> &amp;nbsp; &lt;a href="https://ainaimi.github.io/"&gt;https://ainaimi.github.io/&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;img src="images/qr_substack.svg" class="qr-code" alt="QR Code"&gt;
+
+
+
+---
+# Acknowledgements
+
+.font140[
+
+- Lot's of friends and colleagues have helped shape my thinking on these topics over the years. Some of them include:
+   - Brian Whitcomb, Lisa Bodnar, Paul Zivich, Stephen Cole, Sander Greenland, Enrique Schisterman, Eric Tchetgen Tchetgen
+
+- Funding: NIH-R01HL174652, NIH-R01HD102313
+
+- Please send errors and comments to [ashley.naimi@emory.edu](mailto:ashley.naimi@emory.edu)
+
+]
+
+???
+
+---
+# Overview
+
+&lt;div class="ov-grid"&gt;
+&lt;div class="ov-card"&gt;
+&lt;div class="ov-num"&gt;01&lt;/div&gt;
+&lt;div class="ov-icon"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:2.2em;width:2.2em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6ca3d9;overflow:visible;position:relative;"><path d="M32 96l320 0V32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l96 96c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-96 96c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6V160L32 160c-17.7 0-32-14.3-32-32s14.3-32 32-32zM480 352c17.7 0 32 14.3 32 32s-14.3 32-32 32H160v64c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9l-96-96c-6-6-9.4-14.1-9.4-22.6s3.4-16.6 9.4-22.6l96-96c9.2-9.2 22.9-11.9 34.9-6.9s19.8 16.6 19.8 29.6l0 64H480z"/></svg>&lt;/div&gt;
+&lt;div class="ov-title"&gt;Direct versus inverse problems&lt;/div&gt;
+&lt;div class="ov-text"&gt;Deduction and induction: &lt;em&gt;modus ponens&lt;/em&gt;, affirming the consequent, the problem of induction.&lt;br&gt;&lt;br&gt;The work of mathematical derivation (identifying the ATE) versus the work of empirical discovery.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ov-card"&gt;
+&lt;div class="ov-num"&gt;02&lt;/div&gt;
+&lt;div class="ov-icon"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:2.2em;width:1.93em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6ca3d9;overflow:visible;position:relative;"><path d="M288 0H160 128C110.3 0 96 14.3 96 32s14.3 32 32 32V196.8c0 11.8-3.3 23.5-9.5 33.5L10.3 406.2C3.6 417.2 0 429.7 0 442.6C0 480.9 31.1 512 69.4 512H378.6c38.3 0 69.4-31.1 69.4-69.4c0-12.8-3.6-25.4-10.3-36.4L329.5 230.4c-6.2-10.1-9.5-21.7-9.5-33.5V64c17.7 0 32-14.3 32-32s-14.3-32-32-32H288zM192 196.8V64h64V196.8c0 23.7 6.6 46.9 19 67.1L309.5 320h-171L173 263.9c12.4-20.2 19-43.4 19-67.1z"/></svg>&lt;/div&gt;
+&lt;div class="ov-title"&gt;Direct and inverse problems in action&lt;/div&gt;
+&lt;div class="ov-text"&gt;Tofacitinib, and the unblinding that may have broken the trial.&lt;br&gt;&lt;br&gt;Nutritional epidemiology with food frequency questionnaires.&lt;br&gt;&lt;br&gt;The takeaway: scientific context.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ov-card"&gt;
+&lt;div class="ov-num"&gt;03&lt;/div&gt;
+&lt;div class="ov-icon"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 640 512" style="height:2.2em;width:2.75em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6ca3d9;overflow:visible;position:relative;"><path d="M.3 166.9L0 68C0 57.7 9.5 50.1 19.5 52.3l35.6 7.9c10.6 2.3 19.2 9.9 23 20L96 128l127.3 37.6L181.8 20.4C178.9 10.2 186.6 0 197.2 0h40.1c11.6 0 22.2 6.2 27.9 16.3l109 193.8 107.2 31.7c15.9 4.7 30.8 12.5 43.7 22.8l34.4 27.6c24 19.2 18.1 57.3-10.7 68.2c-41.2 15.6-86.2 18.1-128.8 7L121.7 289.8c-11.1-2.9-21.2-8.7-29.3-16.9L9.5 189.4c-5.9-6-9.3-14.1-9.3-22.5zM32 448H608c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32zm96-80a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm128-16a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>&lt;/div&gt;
+&lt;div class="ov-title"&gt;Cargo cult causal inference&lt;/div&gt;
+&lt;div class="ov-text"&gt;What we risk when scientific context is left out.&lt;br&gt;&lt;br&gt;Feynman's lecture, and what cargo cult causal inference can look like.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ov-bar"&gt;
+&lt;div class="ov-icon"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:2.4em;width:2.4em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#F5A623;overflow:visible;position:relative;"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>&lt;/div&gt;
+&lt;div&gt;
+&lt;div class="ov-title"&gt;Conclusion: what's the solution?&lt;/div&gt;
+&lt;div class="ov-text"&gt;Treat causal assumptions as points of interrogation, where the relevant scientific context comes in.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+???
+
+---
+
+&lt;div class="pd-wrap"&gt;
+&lt;div class="pd-num"&gt;01&lt;/div&gt;
+&lt;div class="pd-body"&gt;
+&lt;div class="pd-icon"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:3.2em;width:3.2em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6ca3d9;overflow:visible;position:relative;"><path d="M32 96l320 0V32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l96 96c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-96 96c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6V160L32 160c-17.7 0-32-14.3-32-32s14.3-32 32-32zM480 352c17.7 0 32 14.3 32 32s-14.3 32-32 32H160v64c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9l-96-96c-6-6-9.4-14.1-9.4-22.6s3.4-16.6 9.4-22.6l96-96c9.2-9.2 22.9-11.9 34.9-6.9s19.8 16.6 19.8 29.6l0 64H480z"/></svg>&lt;/div&gt;
+&lt;div class="pd-label"&gt;Part 1&lt;/div&gt;
+&lt;div class="pd-title"&gt;Direct versus&lt;br&gt;inverse problems&lt;/div&gt;
+&lt;div class="pd-rule"&gt;&lt;/div&gt;
+&lt;div class="pd-sub"&gt;Deduction and induction. The work of mathematical derivation versus the work of empirical discovery.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pd-progress"&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c"&gt;&lt;/span&gt;&lt;span class="pd-plabel"&gt;Part 1 of 3&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+???
+
+---
+# Direct and Inverse Problems
+
+&lt;svg class="di-fig" viewBox="0 0 1130 540" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;defs&gt;
+&lt;marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"&gt;&lt;path d="M 0 0 L 10 5 L 0 10 z" fill="#6ca3d9"/&gt;&lt;/marker&gt;
+&lt;marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"&gt;&lt;path d="M 0 0 L 10 5 L 0 10 z" fill="#F5A623"/&gt;&lt;/marker&gt;
+&lt;/defs&gt;
+&lt;rect x="40" y="190" width="300" height="160" rx="14" fill="#262626" stroke="#3a3a3a"/&gt;
+&lt;rect x="40" y="190" width="300" height="6" rx="3" fill="#6ca3d9"/&gt;
+&lt;g transform="translate(70,214) scale(0.0859375)"&gt;&lt;path d="M308.5 135.3c7.1-6.3 9.9-16.2 6.2-25c-2.3-5.3-4.8-10.5-7.6-15.5L304 89.4c-3-5-6.3-9.9-9.8-14.6c-5.7-7.6-15.7-10.1-24.7-7.1l-28.2 9.3c-10.7-8.8-23-16-36.2-20.9L199 27.1c-1.9-9.3-9.1-16.7-18.5-17.8C173.9 8.4 167.2 8 160.4 8h-.7c-6.8 0-13.5 .4-20.1 1.2c-9.4 1.1-16.6 8.6-18.5 17.8L115 56.1c-13.3 5-25.5 12.1-36.2 20.9L50.5 67.8c-9-3-19-.5-24.7 7.1c-3.5 4.7-6.8 9.6-9.9 14.6l-3 5.3c-2.8 5-5.3 10.2-7.6 15.6c-3.7 8.7-.9 18.6 6.2 25l22.2 19.8C32.6 161.9 32 168.9 32 176s.6 14.1 1.7 20.9L11.5 216.7c-7.1 6.3-9.9 16.2-6.2 25c2.3 5.3 4.8 10.5 7.6 15.6l3 5.2c3 5.1 6.3 9.9 9.9 14.6c5.7 7.6 15.7 10.1 24.7 7.1l28.2-9.3c10.7 8.8 23 16 36.2 20.9l6.1 29.1c1.9 9.3 9.1 16.7 18.5 17.8c6.7 .8 13.5 1.2 20.4 1.2s13.7-.4 20.4-1.2c9.4-1.1 16.6-8.6 18.5-17.8l6.1-29.1c13.3-5 25.5-12.1 36.2-20.9l28.2 9.3c9 3 19 .5 24.7-7.1c3.5-4.7 6.8-9.5 9.8-14.6l3.1-5.4c2.8-5 5.3-10.2 7.6-15.5c3.7-8.7 .9-18.6-6.2-25l-22.2-19.8c1.1-6.8 1.7-13.8 1.7-20.9s-.6-14.1-1.7-20.9l22.2-19.8zM112 176a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM504.7 500.5c6.3 7.1 16.2 9.9 25 6.2c5.3-2.3 10.5-4.8 15.5-7.6l5.4-3.1c5-3 9.9-6.3 14.6-9.8c7.6-5.7 10.1-15.7 7.1-24.7l-9.3-28.2c8.8-10.7 16-23 20.9-36.2l29.1-6.1c9.3-1.9 16.7-9.1 17.8-18.5c.8-6.7 1.2-13.5 1.2-20.4s-.4-13.7-1.2-20.4c-1.1-9.4-8.6-16.6-17.8-18.5L583.9 307c-5-13.3-12.1-25.5-20.9-36.2l9.3-28.2c3-9 .5-19-7.1-24.7c-4.7-3.5-9.6-6.8-14.6-9.9l-5.3-3c-5-2.8-10.2-5.3-15.6-7.6c-8.7-3.7-18.6-.9-25 6.2l-19.8 22.2c-6.8-1.1-13.8-1.7-20.9-1.7s-14.1 .6-20.9 1.7l-19.8-22.2c-6.3-7.1-16.2-9.9-25-6.2c-5.3 2.3-10.5 4.8-15.6 7.6l-5.2 3c-5.1 3-9.9 6.3-14.6 9.9c-7.6 5.7-10.1 15.7-7.1 24.7l9.3 28.2c-8.8 10.7-16 23-20.9 36.2L315.1 313c-9.3 1.9-16.7 9.1-17.8 18.5c-.8 6.7-1.2 13.5-1.2 20.4s.4 13.7 1.2 20.4c1.1 9.4 8.6 16.6 17.8 18.5l29.1 6.1c5 13.3 12.1 25.5 20.9 36.2l-9.3 28.2c-3 9-.5 19 7.1 24.7c4.7 3.5 9.5 6.8 14.6 9.8l5.4 3.1c5 2.8 10.2 5.3 15.5 7.6c8.7 3.7 18.6 .9 25-6.2l19.8-22.2c6.8 1.1 13.8 1.7 20.9 1.7s14.1-.6 20.9-1.7l19.8 22.2zM464 304a48 48 0 1 1 0 96 48 48 0 1 1 0-96z" fill="#6ca3d9"/&gt;&lt;/g&gt;
+&lt;text x="70" y="298" font-size="36" font-weight="700" fill="#e8e8e8"&gt;Model&lt;/text&gt;
+&lt;text x="70" y="328" font-size="18" fill="#c9c9c9"&gt;Data generating mechanism&lt;/text&gt;
+&lt;rect x="790" y="190" width="300" height="160" rx="14" fill="#262626" stroke="#3a3a3a"/&gt;
+&lt;rect x="790" y="190" width="300" height="6" rx="3" fill="#F5A623"/&gt;
+&lt;g transform="translate(820,214) scale(0.0859375)"&gt;&lt;path d="M24 32c13.3 0 24 10.7 24 24V408c0 13.3 10.7 24 24 24H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H72c-39.8 0-72-32.2-72-72V56C0 42.7 10.7 32 24 32zM128 136c0-13.3 10.7-24 24-24l208 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-208 0c-13.3 0-24-10.7-24-24zm24 72H296c13.3 0 24 10.7 24 24s-10.7 24-24 24H152c-13.3 0-24-10.7-24-24s10.7-24 24-24zm0 96H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H152c-13.3 0-24-10.7-24-24s10.7-24 24-24z" fill="#F5A623"/&gt;&lt;/g&gt;
+&lt;text x="820" y="298" font-size="36" font-weight="700" fill="#e8e8e8"&gt;Data&lt;/text&gt;
+&lt;text x="820" y="328" font-size="18" fill="#c9c9c9"&gt;Analytic results&lt;/text&gt;
+&lt;path d="M 350 236 Q 565 60 776 236" fill="none" stroke="#6ca3d9" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-blue)"/&gt;
+&lt;path d="M 780 304 Q 565 490 354 304" fill="none" stroke="#F5A623" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-orange)"/&gt;
+&lt;text x="565" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#6ca3d9" letter-spacing="5"&gt;DIRECT PROBLEM&lt;/text&gt;
+&lt;text x="565" y="88" text-anchor="middle" font-size="22" fill="#e8e8e8"&gt;Given a mechanism, what should we observe?&lt;/text&gt;
+&lt;text x="565" y="116" text-anchor="middle" font-size="18" fill="#9fbfe0"&gt;derivation · proof · deduction · P(Data | θ)&lt;/text&gt;
+&lt;text x="565" y="440" text-anchor="middle" font-size="19" font-weight="700" fill="#F5A623" letter-spacing="5"&gt;INVERSE PROBLEM&lt;/text&gt;
+&lt;text x="565" y="472" text-anchor="middle" font-size="22" fill="#e8e8e8"&gt;Given what we observe, what is the mechanism?&lt;/text&gt;
+&lt;text x="565" y="500" text-anchor="middle" font-size="18" fill="#f0c98a"&gt;estimation · inference · induction · P(θ | Data)&lt;/text&gt;
+&lt;/svg&gt;
+
+???
+
+---
+# A Direct Problem
+
+.font160[
+
+A container of 500,000 red and 500,000 blue marbles, uniformly mixed.
+
+If you draw 4, what is `\(P(\text{exactly 2 red})\)`?
+
+`$$P(Y = 2 \mid \theta = 0.5, N = 4) = \binom{4}{2}\,0.5^2 (1-0.5)^{2} = 0.375$$`
+
+This is a **direct problem**
+
+A **deductive statement**: if the premises are true, the conclusion is guaranteed.
+
+]
+
+.footnote[Naimi &amp; Whitcomb (2025) Inferential Statistics and Direct versus Inverse Problems *Am J Epidemiol* doi:10.1093/aje/kwaf064]
+
+???
+
+---
+# An Inverse Problem
+
+.font160[
+
+Same container, but with **unknown** number of red and blue marbles, uniformly mixed.
+
+You draw 4 and observe 2 red.
+
+What proportion of marbles in the container are red?
+
+This is an **inverse problem**
+
+An **inductive problem**: no guarantees (problem of induction).
+
+Prone to *affirming the consequent*. Many containers could yield this sample.
+
+]
+
+???
+
+---
+# Direct and Inverse Problems
+
+&lt;div class="sy-grid"&gt;
+&lt;div class="sy-card"&gt;
+&lt;div class="sy-label"&gt;Direct problem&lt;/div&gt;
+&lt;div class="sy-title"&gt;Modus ponens&lt;/div&gt;
+&lt;div class="sy-row"&gt;&lt;span class="sy-tag"&gt;P1&lt;/span&gt;&lt;span&gt;If the container is 50:50, then &lt;span style="white-space: nowrap;"&gt;$P(2 \text{ red in } 4) = 0.375$.&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-row"&gt;&lt;span class="sy-tag"&gt;P2&lt;/span&gt;&lt;span&gt;The container is 50:50.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-line"&gt;&lt;/div&gt;
+&lt;div class="sy-row sy-concl"&gt;&lt;span class="sy-tag sy-th"&gt;&amp;there4;&lt;/span&gt;&lt;span&gt;$P(2 \text{ red in } 4) = 0.375$.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-verdict"&gt;&lt;span class="sy-pill"&gt;Valid&lt;/span&gt;&lt;span&gt;True premises &lt;strong&gt;guarantee&lt;/strong&gt; the conclusion.&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="sy-card sy-inv"&gt;
+&lt;div class="sy-label"&gt;Inverse problem&lt;/div&gt;
+&lt;div class="sy-title"&gt;Affirming the consequent&lt;/div&gt;
+&lt;div class="sy-row"&gt;&lt;span class="sy-tag"&gt;P1&lt;/span&gt;&lt;span&gt;If the container is 50:50, then a 50:50 sample is most likely.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-row"&gt;&lt;span class="sy-tag"&gt;P2&lt;/span&gt;&lt;span&gt;The sample is 50:50.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-line"&gt;&lt;/div&gt;
+&lt;div class="sy-row sy-concl"&gt;&lt;span class="sy-tag sy-th"&gt;&amp;there4;&lt;/span&gt;&lt;span&gt;The container is 50:50.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-verdict"&gt;&lt;span class="sy-pill"&gt;Formal fallacy&lt;/span&gt;&lt;span&gt;The conclusion may be reasonable but the &lt;strong&gt;structure&lt;/strong&gt; does not establish it.&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- &lt;div class="sy-bar"&gt;&lt;strong&gt;The problem of induction (Hume).&lt;/strong&gt; Deduction only rearranges what is already in its premises. Induction is what produces new knowledge of the world, and no finite set of observations logically guarantees a general law.&lt;/div&gt; --&gt;
+
+.footnote[Naimi &amp; Whitcomb (2025) *Am J Epidemiol* doi:10.1093/aje/kwaf064; Hacking (2001) *An Introduction to Probability and Inductive Logic*]
+
+???
+
+---
+# Direct Problems and Causal Inference
+
+.font150[
+
+We want the unmeasurable `\(E(Y^a)\)`: the average outcome had everyone's treatment been set to `\(a\)`.
+
+Can .orange[any] observed data recover it?
+
+**If** we can assume
+
+&amp;nbsp;&amp;nbsp;&amp;nbsp; **Causal consistency:** if `\(A = a\)`, then `\(Y = Y^a\)` &lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp; **Conditional exchangeability:** `\(E(Y^a \mid A, W) = E(Y^a \mid W)\)` &lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp; **Positivity:** `\(\epsilon \le P(A = 1 \mid W) \le 1 - \epsilon\)`
+
+**then** `\(\;E(Y^a) = E\big(\,E(Y \mid A = a, W)\,\big)\)`.
+
+]
+
+.footnote[Notation explained in Naimi et al. (2026) *Am J Epidemiol*, in press; [arXiv:2606.20078](https://arxiv.org/abs/2606.20078).]
+
+???
+
+---
+# Direct Problems and Causal Inference
+
+.font140[
+
+$$
+`\begin{aligned}
+E(Y^a) &amp;= E_W\big[\,E(Y^a \mid W)\,\big] &amp;&amp; \text{by iterated expectation} \\
+&amp;= E_W\big[\,E(Y^a \mid A = a, W)\,\big] &amp;&amp; \text{by conditional exchangeability} \\
+&amp;= E_W\big[\,E(Y \mid A = a, W)\,\big] &amp;&amp; \text{by causal consistency &amp; positivity}
+\end{aligned}`
+$$
+
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+
+The main deductive work in causal inference is to discover or derive conditions like causal consistency (or treatment variation irrelevance), positivity, and conditional exchangeability, to precisely document what each is, and what they do, to yield a connection between average potential outcomes and data.
+
+For example: See 2009 exchange between Cole and Frangakis, Pearl, and VanderWeele
+
+]
+
+???
+
+---
+# Inverse Problems and Causal Inference
+
+.font140[
+
+Inverse problems work differently. 
+
+Suppose we collect data to study the effect of some dietary "intervention" on a perinatal outcome. 
+
+Do .orange[these] data recover `\(E(Y^a)\)`? 
+
+This question is less "causal inference" than .orange[**study context / substantive area considerations**].
+
+To simply state "we assume `\(X\)`", where `\(X \in \{\text{consistency, exchangeability, positivity}\}\)` is relatively **meaningless**
+
+]
+
+.footnote[Stark (2000) *Inverse Problems as Statistics*, in Colton et al. (eds), Springer, 253&amp;ndash;275; Naimi &amp; Whitcomb (2025) *Am J Epidemiol* doi:10.1093/aje/kwaf064]
+
+???
+
+---
+# Inverse Problems and Causal Inference
+
+.font140[
+
+$$
+`\begin{aligned}
+E_W\big[\,E(Y \mid A = a, W)\,\big] &amp;\overset{\color{red}\bf ?}{=} E_W\big[\,E(Y^a \mid A = a, W)\,\big] &amp;&amp; \text{causal consistency} \\
+&amp;\overset{\color{red}\bf ?}{=} E_W\big[\,E(Y^a \mid W)\,\big] &amp;&amp; \text{conditional exchangeability} \\
+&amp;= E(Y^a) &amp;&amp; \text{iterated expectation}
+\end{aligned}`
+$$
+
+]
+
+&lt;br&gt;
+
+.font140[
+**Do our identification assumptions hold in these data / this setting? Why or why not?** 
+]
+
+???
+
+---
+
+&lt;div class="pd-wrap"&gt;
+&lt;div class="pd-num"&gt;02&lt;/div&gt;
+&lt;div class="pd-body"&gt;
+&lt;div class="pd-icon"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:3.2em;width:2.8em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6ca3d9;overflow:visible;position:relative;"><path d="M288 0H160 128C110.3 0 96 14.3 96 32s14.3 32 32 32V196.8c0 11.8-3.3 23.5-9.5 33.5L10.3 406.2C3.6 417.2 0 429.7 0 442.6C0 480.9 31.1 512 69.4 512H378.6c38.3 0 69.4-31.1 69.4-69.4c0-12.8-3.6-25.4-10.3-36.4L329.5 230.4c-6.2-10.1-9.5-21.7-9.5-33.5V64c17.7 0 32-14.3 32-32s-14.3-32-32-32H288zM192 196.8V64h64V196.8c0 23.7 6.6 46.9 19 67.1L309.5 320h-171L173 263.9c12.4-20.2 19-43.4 19-67.1z"/></svg>&lt;/div&gt;
+&lt;div class="pd-label"&gt;Part 2&lt;/div&gt;
+&lt;div class="pd-title"&gt;Direct and inverse&lt;br&gt;problems in action&lt;/div&gt;
+&lt;div class="pd-rule"&gt;&lt;/div&gt;
+&lt;div class="pd-sub"&gt;Tofacitinib and unblinding. Nutritional epidemiology with food frequency questionnaires. The takeaway: scientific context.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pd-progress"&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c"&gt;&lt;/span&gt;&lt;span class="pd-plabel"&gt;Part 2 of 3&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+???
+
+---
+# Example 1: Tofacitinib and Ankylosing Spondylitis
+
+.pull-left-a-lot[
+.font130[
+
+- Phase III randomized trial of tofacitinib for ankylosing spondylitis (AS), an inflammation and fusing of the spine &lt;a name=cite-Deodhar2021&gt;&lt;/a&gt;([Deodhar et al., 2021](#bib-Deodhar2021)).
+
+- Tofacitinib: a Janus kinase (JAK) inhibitor. Class introduced in 2011. .orange[**Serious risk profile**]: infections, cardiovascular disease, cancer, GI perforation.
+
+- 1:1 to 5 mg twice daily vs .orange[placebo], 16 weeks.
+
+- Primary endpoint: ASAS20, a .orange[**self-reported**] improvement score.
+
+]
+]
+
+.pull-right-a-little[
+
+&lt;img src="images/as.jpg" alt="" width="100%" style="display: block; margin: auto;" /&gt;
+
+]
+
+&lt;div class="footnote"&gt;
+&lt;p&gt;&lt;cite&gt;&lt;a id='bib-Deodhar2021'&gt;&lt;/a&gt;&lt;a href=&gt;Deodhar, A. et al.&lt;/a&gt; (2021). In: &lt;em&gt;Annals of the Rheumatic Diseases&lt;/em&gt; 80.8, pp. 1004&amp;ndash;1013.&lt;/cite&gt;&lt;/p&gt;
+image source: https://is.gd/fZGNjx
+&lt;/div&gt;
+
+???
+
+---
+# Example 1: Functional Unblinding and Type III Error
+
+.font130[
+
+Tofacitinib causes short-term, dose-dependent changes in lipids, liver enzymes, creatine kinase, and blood counts, and has a distinctive side-effect profile &lt;a name=cite-VanderHeijde2017&gt;&lt;/a&gt;([van
+der
+Heijde et al., 2017](#bib-VanderHeijde2017)).
+
+.orange[&amp;rarr;] **functional unblinding** of clinicians and patients. 
+
+Can these 2017 RCT data support estimating the causal effect of tofacitinib on self-reported improvement in AS? 
+
+.orange[&amp;rarr;] With a subjective endpoint: **expectancy effect** &lt;a name=cite-Huneke2025&gt;&lt;/a&gt;([Huneke et al., 2025](#bib-Huneke2025)). 
+
+.orange[&amp;rarr;] *evidence for the wrong hypothesis*: .orange[Type III error] &lt;a name=cite-Stark2022a&gt;&lt;/a&gt;([Stark, 2022a](#bib-Stark2022a)).
+
+.orange[Design remedy:] an active-comparator (anti-TNF) non-inferiority trial.
+
+]
+
+&lt;div class="footnote"&gt;
+&lt;p&gt;&lt;cite&gt;&lt;a id='bib-VanderHeijde2017'&gt;&lt;/a&gt;&lt;a href=&gt;der Heijde, D. van et al.&lt;/a&gt; (2017). In: &lt;em&gt;Annals of the Rheumatic Diseases&lt;/em&gt; 76.8, pp. 1340&amp;ndash;1347.&lt;/cite&gt;&lt;/p&gt;
+&lt;p&gt;&lt;cite&gt;&lt;a id='bib-Huneke2025'&gt;&lt;/a&gt;&lt;a href=&gt;Huneke, N. T. M. et al.&lt;/a&gt; (2025). In: &lt;em&gt;JAMA Psychiatry&lt;/em&gt; 82.5, pp. 531&amp;ndash;538.&lt;/cite&gt;&lt;/p&gt;
+&lt;p&gt;&lt;cite&gt;&lt;a id='bib-Stark2022a'&gt;&lt;/a&gt;&lt;a href=&gt;Stark, P. B.&lt;/a&gt; (2022a). In: &lt;em&gt;Pure and Applied Geophysics&lt;/em&gt; 179.11, pp. 4121&amp;ndash;4145.&lt;/cite&gt;&lt;/p&gt;
+&lt;/div&gt;
+
+???
+
+---
+# Example 1 Takeaway
+
+.font130[
+
+Randomized controlled trials are the .orange[**gold standard**] for causal inference, BUT:
+
+Concerns that arise from the structure of inverse problems still jeopardize validity
+
+]
+
+&lt;div class="sy-card sy-inv" style="width: calc(1210px / 3); margin: 0 auto;"&gt;
+&lt;div class="sy-label"&gt;Inverse problem&lt;/div&gt;
+&lt;div class="sy-title"&gt;Affirming the consequent&lt;/div&gt;
+&lt;div class="sy-row"&gt;&lt;span class="sy-tag"&gt;P1&lt;/span&gt;&lt;span&gt;If tofacitinib improves AS, then more patients should report improvement on tofacitinib than on placebo.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-row"&gt;&lt;span class="sy-tag"&gt;P2&lt;/span&gt;&lt;span&gt;More patients reported improvement on tofacitinib than on placebo.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-line"&gt;&lt;/div&gt;
+&lt;div class="sy-row sy-concl"&gt;&lt;span class="sy-tag sy-th"&gt;&amp;there4;&lt;/span&gt;&lt;span&gt;Tofacitinib improves AS.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="sy-verdict"&gt;&lt;span class="sy-pill"&gt;Formal fallacy&lt;/span&gt;&lt;span&gt;The conclusion may be reasonable but the &lt;strong&gt;structure&lt;/strong&gt; does not establish it.&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+---
+# Example 2: Target Trial Emulation in Nutritional Epidemiology (with FFQs)
+
+.font140[
+
+What about in messy observational data? Suppose I am interested in the effect of:
+
+- consuming at least 2 tbsp olive oil per day around conception on the risk of preeclampsia (Bodnar et al)
+- consuming at least 5 cups of fruit and non-starchy vegetables per day on prostate cancer risk (Guo et al)
+- a low-fat Mediterranean diet on cardiovascular disease risk (Li et al)
+- .orange[isocaloric substitution of fish for chicken on systolic blood pressure (Chiu and Wen)]
+
+Constructing analytic datasets to answer these can be challenging. 
+
+Target trial emulation can help us carefully consider consistency, exchangeability, and positivity (e.g., TARGET Statement items 7b, 7c, 7g).
+
+]
+
+.footnote[Cashin et al. (2025) *JAMA* 334:1084&amp;ndash;1093 (TARGET); Estruch et al. (2018) *N Engl J Med* 378:e34; Naimi, Yu, Parisi &amp; Bodnar (2026) *Am J Epidemiol*, under review]
+
+???
+
+---
+# Example 2: What is "Fish" from an FFQ?
+
+.font130[
+
+Usual intake over the past year, on a nine-point frequency scale, for line items such as
+
+&gt; "Tuna, tuna salad, tuna casserole" &amp;nbsp;&amp;middot;&amp;nbsp; "Fried fish or fish sandwich" &amp;nbsp;&amp;middot;&amp;nbsp; "Other fish, not fried" &amp;nbsp;&amp;middot;&amp;nbsp; "Shellfish like shrimp, scallops, crab"
+
+Responses are processed algorithmically (sometimes proprietary), assuming standardized amounts in mixed dishes, through a food-patterns database, into ounce-equivalents per day .orange[&amp;rarr; **measurement error**]
+
+The "fish dietary strategy" is a *position in that distribution*. The mapping from diets to a strategy is **many-to-one**: the same threshold, reached through materially different foods. .orange[&amp;rarr; **consistency**]
+
+The reference period is months/years. There is **no assignment event**, no clear moment to anchor time zero. Repeated FFQs narrow the ambiguity but do not remove it. .orange[&amp;rarr; **time zero &amp; left truncation**]
+
+]
+
+.footnote[Naimi, Yu, Parisi &amp; Bodnar (2026) *Am J Epidemiol*, under review; Kristal, Peters &amp; Potter (2005) *Cancer Epidemiol Biomarkers Prev* 14:2826&amp;ndash;2828]
+
+???
+
+In observational studies in nutrition, food frequency questionnaires (FFQ) are often used to estimate usual dietary intake over a reference period of months. 
+
+Data on usual fish consumption over the course of a prespecified time (e.g. the past year) might be acquired via responses to a nine-item scale (never, a few times per year, once per month, 2-3 times per month, once per week, 2 times per week, 3-4 times per week, 5-6 times per week, every day) that includes line items such as “Tuna, tuna salad, tuna casserole”, “Fried fish or fish sandwich”, “Other fish, not fried”, and “Shellfish like shrimp, scallops, crab”.
+
+Responses to these line items are then processed algorithmically, sometimes by algorithms that are proprietary, and thus not open to examination by the broader scientific community, and in combination with food databases, such as the USDA Food Patterns Equivalents Database.
+
+These algorithms typically assume standardized amounts of a certain food in FFQ line items representing complex mixed dishes (for example, assuming how much tuna is in a “standard” tuna casserole), and combines the standardized “fish” amounts from each line-item, ultimately converting them into a measure such as ounce equivalents of fish consumed per day.
+
+---
+# Example 2: What Is in `\(W\)`, and When Was It Measured?
+
+.pull-left[
+
+&lt;img src="images/diet_dag.png" alt="" width="100%" style="display: block; margin: auto;" /&gt;
+
+]
+
+.pull-right[
+.font120[
+
+Dietary components are causally entangled. Fish (`\(B\)`) changes red meat (`\(C\)`), and affects `\(Z\)`, a confounder of red meat and the outcome.
+
+Adjusting for red meat is right if it is baseline, and opens structural bias if it is post-assignment.
+
+A reference-period instrument **cannot tell you which.** .orange[&amp;rarr; **exchangeability**]
+
+In strata defined by socioeconomic position or food access where `\(P(\text{strategy}) \approx 0\)`: the g-formula **extrapolates** unless the estimand is restricted. .orange[&amp;rarr; **positivity**]
+
+And all of this must hold .orange[**jointly**], across every component in the regimen.
+
+]
+]
+
+???
+
+---
+# Example 2: Table 1, Row "Strategy Assignment"
+
+&lt;div class="tt-row"&gt;
+&lt;div class="od-tier tt-spec"&gt;&lt;div class="od-label"&gt;Target trial specification&lt;/div&gt;&lt;div class="tt-cell"&gt;Individuals are randomly assigned to a strategy at baseline and are aware of their assigned strategy.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="tt-arrow"&gt;&lt;/div&gt;
+&lt;div class="qb tt-emul"&gt;&lt;div class="qb-label"&gt;Target trial emulation&lt;/div&gt;&lt;div class="qb-item"&gt;&lt;span class="qb-mark"&gt;&amp;ldquo;&lt;/span&gt;&lt;div class="qb-body"&gt;&lt;div class="qb-text"&gt;We &lt;strong&gt;assumed randomization&lt;/strong&gt; conditional on the following baseline covariates: age; body mass index; smoking history; ... .&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+.footnote[Guo et al. (2025) *Am J Epidemiol* 194(2):449&amp;ndash;459, Table 1, p. 451; emphasis added]
+
+???
+
+---
+# Example 2: Aronow et al. (2025)
+
+&lt;div class="tt-shot"&gt;&lt;img src="images/aronow_2025_obs_studies.png" alt="First page of Aronow, Robins, Saarinen, Sävje and Sekhon (2025), Nonparametric identification is not enough, but randomized controlled trials are, Observational Studies 11(1): 3-16"&gt;&lt;/div&gt;
+
+???
+
+---
+# Example 2: Takeaway
+
+.font140[
+
+Target trial emulation for applied research is, in some sense, a third order framework:
+
+]
+
+&lt;div class="od-wrap"&gt;
+&lt;div class="od-stack"&gt;
+&lt;div class="od-tier od-3"&gt;&lt;div class="od-num"&gt;3&lt;/div&gt;&lt;div class="od-label"&gt;Order 3&lt;/div&gt;&lt;div class="od-title"&gt;Target trial emulation "items"&lt;/div&gt;&lt;div class="od-text"&gt;strategies &amp;middot; assignment &amp;middot; identification (TARGET 7b, 7c, 7g)&lt;/div&gt;&lt;/div&gt;
+&lt;div class="od-link"&gt;&lt;span&gt;depends on&lt;/span&gt;&lt;/div&gt;
+&lt;div class="od-tier od-2"&gt;&lt;div class="od-num"&gt;2&lt;/div&gt;&lt;div class="od-label"&gt;Order 2&lt;/div&gt;&lt;div class="od-title"&gt;Causal inference conditions&lt;/div&gt;&lt;div class="od-text"&gt;consistency &amp;middot; exchangeability &amp;middot; positivity&lt;/div&gt;&lt;/div&gt;
+&lt;div class="od-link od-to1"&gt;&lt;span&gt;depends on&lt;/span&gt;&lt;/div&gt;
+&lt;div class="od-tier od-1"&gt;&lt;div class="od-num"&gt;1&lt;/div&gt;&lt;div class="od-label"&gt;Order 1&lt;/div&gt;&lt;div class="od-title"&gt;Fundamental scientific context&lt;/div&gt;&lt;div class="od-text"&gt;what "fish" is &amp;middot; when \(W\) was measured &amp;middot; who can follow the strategy&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+
+
+
+
+
+---
+# Example 2: Takeaway
+
+&lt;div class="wg-pair"&gt;
+&lt;div class="od-tier od-1"&gt;&lt;div class="od-num"&gt;1&lt;/div&gt;&lt;div class="od-label"&gt;Order 1&lt;/div&gt;&lt;div class="od-title"&gt;Fundamental scientific context&lt;/div&gt;&lt;/div&gt;
+&lt;div class="wg-q"&gt;What's going on here?&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="qb wg-quote"&gt;
+&lt;div class="qb-item"&gt;&lt;span class="qb-mark"&gt;&amp;ldquo;&lt;/span&gt;&lt;div class="qb-body"&gt;&lt;div class="qb-text"&gt;The question &amp;lsquo;What is going on here?&amp;rsquo; sounds banal, but it is not. &amp;hellip; we have seen repeatedly how people immersed in technicalities &amp;hellip; have failed to stand back and ask &amp;lsquo;What is going on here?&amp;rsquo; &amp;hellip; [T]he process of asking &amp;lsquo;What is going on here?&amp;rsquo; [is] one of diagnosis &amp;hellip;&lt;/div&gt;&lt;div class="qb-src"&gt;&lt;em&gt;Radical Uncertainty&lt;/em&gt; (Kay &amp;amp; King, 2020), pp. 10, 184&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="qb wg-quote"&gt;
+&lt;div class="qb-item"&gt;&lt;span class="qb-mark"&gt;&amp;ldquo;&lt;/span&gt;&lt;div class="qb-body"&gt;&lt;div class="qb-text"&gt;We have been impressed by the power of the simple question &amp;lsquo;What is going on here?&amp;rsquo; Perhaps the most telling illustration of this power is the range of mistakes made by those who failed to ask it. &amp;hellip; Bankers and regulators ahead of the 2007&amp;ndash;08 crisis, with misplaced faith in their risk models, failed to see the wood for the trees.&lt;/div&gt;&lt;div class="qb-src"&gt;&lt;em&gt;Radical Uncertainty&lt;/em&gt; (Kay &amp;amp; King, 2020), p. 407&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+---
+# The Takeaway: Scientific Context
+
+&lt;div class="od-tier od-1 fc-def"&gt;&lt;div class="od-title"&gt;Scientific context&lt;/div&gt;&lt;div class="od-text"&gt;The nuanced and elusive background assumptions and substantive features of a research area that shape the validity and reliability of any scientific method.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fc-grid"&gt;
+&lt;div class="od-tier"&gt;&lt;div class="od-label"&gt;Neyman, 1977&lt;/div&gt;&lt;div class="od-title"&gt;Circumstances&lt;/div&gt;&lt;div class="od-text"&gt;On the two errors a test can make: &amp;ldquo;According to circumstances and according to the subjective attitudes of the research worker, one of these two kinds of error may appear more important to avoid than the other.&amp;rdquo;&lt;/div&gt;&lt;div class="qb-src"&gt;&lt;em&gt;Synthese&lt;/em&gt; 36: 97&amp;ndash;131, p. 104&lt;/div&gt;&lt;/div&gt;
+&lt;div class="od-tier"&gt;&lt;div class="od-label"&gt;Tukey, 1962&lt;/div&gt;&lt;div class="od-title"&gt;Judgment&lt;/div&gt;&lt;div class="od-text"&gt;&amp;ldquo;In data analysis we must look to a very heavy emphasis on judgment.&amp;rdquo; The first source he lists: &amp;ldquo;judgment based upon the experience of the particular field of subject matter from which the data come.&amp;rdquo;&lt;/div&gt;&lt;div class="qb-src"&gt;&lt;em&gt;Ann Math Stat&lt;/em&gt; 33: 1&amp;ndash;67, p. 9&lt;/div&gt;&lt;/div&gt;
+&lt;div class="od-tier"&gt;&lt;div class="od-label"&gt;Freedman, 1991&lt;/div&gt;&lt;div class="od-title"&gt;Shoe leather&lt;/div&gt;&lt;div class="od-text"&gt;John Snow walked the streets of London to collect facts and validate assumptions about cholera. &amp;ldquo;What is impressive is not the statistical technique but the handling of the scientific issues.&amp;rdquo;&lt;/div&gt;&lt;div class="qb-src"&gt;&lt;em&gt;Sociol Methodol&lt;/em&gt; 21: 291&amp;ndash;313, p. 299&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+---
+
+&lt;div class="pd-wrap"&gt;
+&lt;div class="pd-num"&gt;03&lt;/div&gt;
+&lt;div class="pd-body"&gt;
+&lt;div class="pd-icon"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 640 512" style="height:3.2em;width:4em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#6ca3d9;overflow:visible;position:relative;"><path d="M.3 166.9L0 68C0 57.7 9.5 50.1 19.5 52.3l35.6 7.9c10.6 2.3 19.2 9.9 23 20L96 128l127.3 37.6L181.8 20.4C178.9 10.2 186.6 0 197.2 0h40.1c11.6 0 22.2 6.2 27.9 16.3l109 193.8 107.2 31.7c15.9 4.7 30.8 12.5 43.7 22.8l34.4 27.6c24 19.2 18.1 57.3-10.7 68.2c-41.2 15.6-86.2 18.1-128.8 7L121.7 289.8c-11.1-2.9-21.2-8.7-29.3-16.9L9.5 189.4c-5.9-6-9.3-14.1-9.3-22.5zM32 448H608c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32zm96-80a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm128-16a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>&lt;/div&gt;
+&lt;div class="pd-label"&gt;Part 3&lt;/div&gt;
+&lt;div class="pd-title"&gt;Cargo cult&lt;br&gt;causal inference&lt;/div&gt;
+&lt;div class="pd-rule"&gt;&lt;/div&gt;
+&lt;div class="pd-sub"&gt;What we risk when scientific context is left out. Feynman's lecture, and examples from nutrition.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pd-progress"&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span class="c"&gt;&lt;/span&gt;&lt;span class="pd-plabel"&gt;Part 3 of 3&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+???
+
+---
+# Cargo Cult Science
+
+&lt;br&gt;
+
+.font160[
+
+&gt; ... they’ve arranged to make things like runways, to put fires along the sides of the runways, to make a wooden hut for a man to sit in, with two wooden pieces on his head like headphones and bars of bamboo sticking out like antennas—he’s the controller—and they wait for the airplanes to land.  They’re doing everything right.  The form is perfect.  It looks exactly the way it looked before.  But it doesn’t work.  No airplanes land.  So I call these things Cargo Cult Science, because they follow all the apparent precepts and forms of scientific investigation, but they’re missing something essential, because the planes don’t land.
+
+]
+
+.footnote[Feynman (1974) *Cargo Cult Science*, Caltech commencement address; https://calteches.library.caltech.edu/51/2/CargoCult.htm]
+
+???
+
+---
+# What Is Missing
+
+.font140[
+
+&gt; It's a kind of scientific integrity, a principle of scientific thought that corresponds to a kind of utter honesty&amp;mdash;a kind of leaning over backwards. For example, if you're doing an experiment, you should report everything that you think might make it invalid&amp;mdash;not only what you think is right about it: other causes that could possibly explain your results; and things you thought of that you've eliminated by some other experiment, and how they worked&amp;mdash;to make sure the other fellow can tell they have been eliminated.
+
+&gt; The first principle is that you must not fool yourself&amp;mdash;and you are the easiest person to fool.
+
+]
+
+.footnote[Feynman (1974) *Cargo Cult Science*; *Engineering and Science* 37(7):10&amp;ndash;13]
+
+???
+
+---
+# Cargo Cult Causal Inference
+
+&lt;div class="od-tier od-1 cc-def"&gt;&lt;div class="od-title"&gt;When the features of scientific context that decide whether the conditions hold are left out, and the conditions are recited instead.&lt;/div&gt;&lt;div class="od-text"&gt;Discharging the inductive task by reciting the conditions of the deductive one.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="cc-grid"&gt;
+&lt;div class="od-tier"&gt;&lt;div class="od-label"&gt;Deductive task&lt;/div&gt;&lt;div class="od-text"&gt;A methods paper states its assumptions as general conditions because that is its job: a proof must name what it assumes.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="od-tier od-1"&gt;&lt;div class="od-label"&gt;Inductive task&lt;/div&gt;&lt;div class="od-text"&gt;When an applied paper writes &lt;em&gt;"we assume consistency, conditional exchangeability, and positivity"&lt;/em&gt; and moves on, it has cleared a runway and lit the fires.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+???
+
+---
+&lt;div class="pd-wrap pd-orange"&gt;
+&lt;div class="pd-num"&gt;?&lt;/div&gt;
+&lt;div class="pd-body"&gt;
+&lt;div class="pd-icon"&gt;<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:3.2em;width:3.2em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:#F5A623;overflow:visible;position:relative;"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>&lt;/div&gt;
+&lt;div class="pd-label"&gt;Conclusion: what&amp;rsquo;s the solution?&lt;/div&gt;
+&lt;div class="pd-title"&gt;Interrogate,&lt;br&gt;don&amp;rsquo;t assume&lt;/div&gt;
+&lt;div class="pd-rule"&gt;&lt;/div&gt;
+&lt;div class="pd-sub"&gt;Treat the causal assumptions as &lt;strong&gt;points of interrogation&lt;/strong&gt;: the places where the relevant scientific context enters the analysis. The conditions that solve the direct problem are the right questions to bring to the inverse one, &lt;em&gt;provided we treat them as questions.&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="pd-progress"&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span class="on"&gt;&lt;/span&gt;&lt;span class="c on"&gt;&lt;/span&gt;&lt;span class="pd-plabel"&gt;Conclusion&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+???
+
+---
+# Interrogate, Don't Assume
+
+&lt;div class="ia-top"&gt;
+&lt;div class="od-tier od-1"&gt;&lt;div class="od-title"&gt;Stop asserting assumptions, start interrogating.&lt;/div&gt;&lt;div class="od-text"&gt;Each one names a specific way the study might be fooling us.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="wg-q"&gt;What's going on here?&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ia-grid"&gt;
+&lt;div class="od-tier"&gt;&lt;div class="od-label"&gt;Leamer, 1983&lt;/div&gt;&lt;div class="od-title"&gt;Fragility&lt;/div&gt;&lt;div class="od-text"&gt;&amp;ldquo;[A]n inference is not believable if it is fragile, if it can be reversed by minor changes in assumptions. &amp;hellip; &amp;lsquo;The mapping is the message.&amp;rsquo;&amp;rdquo;&lt;/div&gt;&lt;div class="qb-src"&gt;&lt;em&gt;Am Econ Rev&lt;/em&gt; 73: 31&amp;ndash;43, p. 38&lt;/div&gt;&lt;/div&gt;
+&lt;div class="od-tier"&gt;&lt;div class="od-label"&gt;Mayo, 2018&lt;/div&gt;&lt;div class="od-title"&gt;Severe testing&lt;/div&gt;&lt;div class="od-text"&gt;&amp;ldquo;One does not have evidence for a claim if nothing has been done to rule out ways the claim may be false.&amp;rdquo;&lt;/div&gt;&lt;div class="qb-src"&gt;&lt;em&gt;Statistical Inference as Severe Testing&lt;/em&gt;, p. 5&lt;/div&gt;&lt;/div&gt;
+&lt;div class="od-tier ia-wide"&gt;&lt;div class="od-label"&gt;Greenland, 2023&lt;/div&gt;&lt;div class="od-title"&gt;Model uncertainty&lt;/div&gt;&lt;div class="od-text"&gt;&amp;ldquo;Formal decisions are &amp;hellip; suspect if not misleading when there are important sources of uncertainty about the models on which they are based (&lt;b&gt;Kay &amp;amp; King, 2020&lt;/b&gt;; Leamer, 1978; Stark, 2022).&amp;rdquo;&lt;/div&gt;&lt;div class="qb-src"&gt;&lt;em&gt;Scand J Stat&lt;/em&gt; 50: 54&amp;ndash;88, p. 57; emphasis added&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ia-note"&gt;The interrogations need not be quantitative/formal &lt;span&gt;(e.g., a statistical test or method like NCEs/NCOs).&lt;/span&gt;&lt;/div&gt;
+
+???
+
+---
+# Interrogating Consistency
+
+.font110[
+
+$$
+`\begin{aligned}
+E(Y^a) &amp;= E_W\big[\,E(Y^a \mid W)\,\big] \\
+&amp;= E_W\big[\,E(Y^a \mid A = a, W)\,\big] \\
+&amp;= {\color{orange}{E_W\big[\,E(Y \mid A = a, W)\,\big]}} &amp;&amp; {\color{orange}{\text{causal consistency}}}
+\end{aligned}`
+$$
+
+]
+
+.font120[
+
+Does my contrast correspond to a real world intervention, given the measurement tools / time-frames? How many different actions are hiding inside it? Are these actions bounded in time?
+
+]
+
+???
+
+---
+# Interrogating Exchangeability
+
+.font110[
+
+$$
+`\begin{aligned}
+E(Y^a) &amp;= E_W\big[\,E(Y^a \mid W)\,\big] \\
+&amp;= {\color{orange}{E_W\big[\,E(Y^a \mid A = a, W)\,\big]}} &amp;&amp; {\color{orange}{\text{conditional exchangeability}}} \\
+&amp;= E_W\big[\,E(Y \mid A = a, W)\,\big]
+\end{aligned}`
+$$
+
+]
+
+.font120[
+
+For every variable in `\(W\)`, is it a confounder, a mediator, or a collider, and what happens to my estimate if I have it wrong?
+
+Are there other features of my study (e.g., missing data, information bias) that can threaten the exchangeability assumption? 
+
+]
+
+???
+
+---
+# Interrogating Positivity
+
+.font110[
+
+$$
+`\begin{aligned}
+E(Y^a) &amp;= E_W\big[\,E(Y^a \mid W)\,\big] \\
+&amp;= E_W\big[\,E(Y^a \mid A = a, W)\,\big] \\
+&amp;= E_W\big[\,E(Y \mid A = a, W)\,\big] &amp;&amp; {\color{orange}{\text{well defined only where } 0 &lt; P(A = a \mid W) &lt; 1}}
+\end{aligned}`
+$$
+
+]
+
+.font120[
+
+Are there strata of my population in which no one follows one of the strategies I am contrasting? Are there strata with very few individuals?
+
+Would an estimator that is less sensitive to positivity (e.g., residual-on-residual regression and related g-estimation) targeting a different estimand be of use (triangulation)?
+
+]
+
+???
+
+---
+
+class: title-slide, left, bottom
+
+&lt;span style="font-size: 50px;"&gt; Cargo Cult Causal Inference &lt;/span&gt; &lt;br&gt;
+
+&lt;!-- &lt;span style="font-size: 35px;"&gt; &amp;nbsp;&amp;nbsp; Understanding Derivation and Proof is Part of the Whole &lt;/span&gt; &lt;br&gt; --&gt;
+
+&lt;!-- &lt;span style="font-size: 35px;"&gt; &amp;nbsp;&amp;nbsp; (and the Whole `\(&gt; \sum\)` Parts) &lt;/span&gt; &lt;br&gt; --&gt;
+
+
+&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+&lt;br&gt;&lt;br&gt;
+
+&lt;table style="border: none; border-collapse: collapse; margin-left: 0; margin-top: -50px; float: left;"&gt;
+&lt;tr style="border: none; background: transparent; line-height: 0.8;"&gt;
+&lt;td style="border: none; border-right: 1px solid #6ca3d9; padding: 2px 5px; background: transparent;"&gt;&lt;strong&gt;Ashley I Naimi, PhD&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="border: none; padding: 2px 5px; background: transparent;"&gt;Dept of Epidemiology&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr style="border: none; background: transparent; line-height: 0.8;"&gt;
+&lt;td style="border: none; border-right: 1px solid #6ca3d9; padding: 2px 5px; background: transparent;"&gt;Professor&lt;/td&gt;
+&lt;td style="border: none; padding: 2px 5px; background: transparent;"&gt;Emory University&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div style="line-height: 1.2;"&gt;
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg> &amp;nbsp; &lt;a href="mailto:ashley.naimi@emory.edu"&gt;ashley.naimi@emory.edu&lt;/a&gt; &lt;br&gt;
+<svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"/></svg> &amp;nbsp; &lt;a href="https://ainaimi.github.io/"&gt;https://ainaimi.github.io/&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;img src="images/qr_substack.svg" class="qr-code" alt="QR Code"&gt;
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script src="https://platform.twitter.com/widgets.js"></script>
+<script>var slideshow = remark.create({
+  "highlightStyle": "solarized-light",
+  "highlightLanguage": "R",
+  "highlightLines": true,
+  "countIncrementalSlides": false,
+  "ratio": "16:9"
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
